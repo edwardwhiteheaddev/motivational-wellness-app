@@ -1,0 +1,63 @@
+<div class="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-900 dark:to-purple-900">
+  <!-- Hero Section -->
+  <div class="container mx-auto px-4 py-16">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-6xl font-bold text-gray-900 dark:text-gray-50 mb-6">
+        ✨ MotivateME
+      </h1>
+      <p class="text-2xl text-gray-600 dark:text-gray-300 mb-12">
+        Your All-in-One Mental Wellness Companion
+      </p>
+      
+      <!-- Feature Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <!-- Gratitude -->
+        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg border-4 border-gray-900">
+          <div class="text-5xl mb-4">🙏</div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-4">Daily Gratitude</h3>
+          <p class="text-gray-600 dark:text-gray-300">
+            Express gratitude with photos and notes
+          </p>
+        </div>
+
+        <!-- Motivation -->
+        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg border-4 border-gray-900">
+          <div class="text-5xl mb-4">💪</div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-4">Motivational Quotes</h3>
+          <p class="text-gray-600 dark:text-gray-300">
+            Swipe through inspiring quotes daily
+          </p>
+        </div>
+
+        <!-- Mental Health -->
+        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg border-4 border-gray-900">
+          <div class="text-5xl mb-4">🧠</div>
+          <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-4">Mental Health Tracker</h3>
+          <p class="text-gray-600 dark:text-gray-300">
+            Track mood, energy, sleep, and stress
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="mt-16 space-y-4">
+        <% if user_signed_in? %>
+          <%= link_to "Go to Dashboard", root_path, class: "inline-block bg-purple-600 hover:bg-purple-700 text-gray-50 font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg" %>
+        <% else %>
+          <%= link_to "Get Started Free", sign_up_path, class: "inline-block bg-purple-600 hover:bg-purple-700 text-gray-50 font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg mr-4" %>
+          <%= link_to "Sign In", sign_in_path, class: "inline-block bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-50 font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg" %>
+        <% end %>
+      </div>
+
+      <!-- Mobile App Info -->
+      <div class="mt-16 p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border-4 border-gray-900">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-4">
+          📱 Mobile App Available
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300">
+          Download the MotivateME mobile app for the best experience on iOS and Android
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
