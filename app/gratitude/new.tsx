@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Image } from 'react-native';
-import { useRouter } from 'expo-router';
-import * as ImagePicker from 'expo-image-picker';
 import { useGratitudeEntriesStore } from '@/stores/gratitudeEntriesStore';
-import { appendImageToFormData } from '@/utils/fileUpload';
 import { Alert } from '@/utils/alert';
+import { appendImageToFormData } from '@/utils/fileUpload';
+import * as ImagePicker from 'expo-image-picker';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function NewGratitudeScreen() {
   const router = useRouter();
   const addItem = useGratitudeEntriesStore(s => s.addItem);
-  
+
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -102,11 +102,11 @@ export default function NewGratitudeScreen() {
             <Text className="text-lg font-bold text-text-primary mb-2">
               Add Photo (Optional)
             </Text>
-            
+
             {imageUri ? (
               <View>
-                <Image 
-                  source={{ uri: imageUri }} 
+                <Image
+                  source={{ uri: imageUri }}
                   className="w-full h-64 rounded-lg border-4 border-border mb-3"
                   resizeMode="cover"
                 />

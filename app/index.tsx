@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Image, RefreshControl } from 'react-native';
 import { Link } from 'expo-router';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,12 +12,12 @@ export default function DashboardScreen() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     await Promise.all([
       fetchAll(),
       loadRandomQuote()
     ]);
-  };
+  }, [fetchAll]);
 
   const loadRandomQuote = async () => {
     try {
@@ -32,7 +32,7 @@ export default function DashboardScreen() {
     if (user) {
       loadData();
     }
-  }, [user]);
+  }, [loadData, user]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -43,7 +43,7 @@ export default function DashboardScreen() {
   const latestGratitude = gratitudeEntries[0];
 
   return (
-    <ScrollView 
+    <ScrollView
       className="flex-1 bg-surface"
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -81,8 +81,8 @@ export default function DashboardScreen() {
           ) : latestGratitude ? (
             <View className="bg-surface p-4 border-3 border-border rounded-lg">
               {latestGratitude.imageUrl ? (
-                <Image 
-                  source={{ uri: latestGratitude.imageUrl }} 
+                <Image
+                  source={{ uri: latestGratitude.imageUrl }}
                   className="w-full h-48 rounded-lg mb-3"
                   resizeMode="cover"
                 />
@@ -126,7 +126,7 @@ export default function DashboardScreen() {
             <Text className="text-text-inverse italic">Loading quote...</Text>
           )}
 
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={loadRandomQuote}
             className="mt-4 bg-primary px-6 py-3 border-3 border-border shadow-brutal-sm"
           >

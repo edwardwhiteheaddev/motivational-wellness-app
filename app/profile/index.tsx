@@ -73,7 +73,7 @@ export default function ProfileScreen() {
               Settings
             </Text>
 
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => router.push('/gratitude')}
               className="bg-secondary p-5 border-4 border-border shadow-brutal flex-row items-center justify-between"
             >
@@ -86,7 +86,7 @@ export default function ProfileScreen() {
               <Text className="text-2xl">→</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => router.push('/mood')}
               className="bg-teal p-5 border-4 border-border shadow-brutal flex-row items-center justify-between"
             >
@@ -99,7 +99,7 @@ export default function ProfileScreen() {
               <Text className="text-2xl">→</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => router.push('/quotes')}
               className="bg-accent p-5 border-4 border-border shadow-brutal flex-row items-center justify-between"
             >

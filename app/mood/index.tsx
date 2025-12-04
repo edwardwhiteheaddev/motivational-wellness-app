@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, RefreshControl } from 'react-native';
 import { Link, useRouter } from 'expo-router';
 import { useMoodEntriesStore } from '@/stores/moodEntriesStore';
@@ -27,12 +27,12 @@ export default function MoodTrackerScreen() {
   const [stats, setStats] = useState<MoodStats | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     await Promise.all([
       fetchAll(),
       loadStats()
     ]);
-  };
+  }, [fetchAll]);
 
   const loadStats = async () => {
     try {
@@ -45,7 +45,7 @@ export default function MoodTrackerScreen() {
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [loadData]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -65,7 +65,7 @@ export default function MoodTrackerScreen() {
         </Text>
       </View>
 
-      <ScrollView 
+      <ScrollView
         className="flex-1"
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -87,7 +87,7 @@ export default function MoodTrackerScreen() {
               <Text className="text-2xl font-bold text-text-primary mb-4">
                 📊 Your 7-Day Summary
               </Text>
-              
+
               <View className="gap-3">
                 <View className="flex-row justify-between">
                   <Text className="text-text-secondary font-semibold">Total Entries:</Text>

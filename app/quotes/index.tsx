@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Share, Dimensions } from 'react-native';
 import { quotesService } from '@/services/quotes';
 import type { Quote } from '@/types/quotes';
 
-const { width } = Dimensions.get('window');
+//const { width } = Dimensions.get('window');
 
 export default function QuotesScreen() {
   const [quote, setQuote] = useState<Quote | null>(null);

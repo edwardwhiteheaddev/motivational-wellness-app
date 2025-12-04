@@ -16,7 +16,7 @@ const MOODS = [
 export default function NewMoodEntryScreen() {
   const router = useRouter();
   const addItem = useMoodEntriesStore(s => s.addItem);
-  
+
   const [mood, setMood] = useState<CreateMoodEntryInput['mood'] | null>(null);
   const [energyLevel, setEnergyLevel] = useState('');
   const [sleepHours, setSleepHours] = useState('');
@@ -72,15 +72,13 @@ export default function NewMoodEntryScreen() {
                 <TouchableOpacity
                   key={moodOption.value}
                   onPress={() => setMood(moodOption.value)}
-                  className={`p-5 border-4 shadow-brutal-sm flex-row items-center ${
-                    mood === moodOption.value
-                      ? 'bg-primary border-border'
-                      : 'bg-surface-elevated border-light'
+                  className={`p-5 border-4 shadow-brutal-sm flex-row items-center ${mood === moodOption.value
+                    ? 'bg-primary border-border'
+                    : 'bg-surface-elevated border-light'
                   }`}
                 >
                   <Text className="text-4xl mr-4">{moodOption.emoji}</Text>
-                  <Text className={`text-xl font-bold ${
-                    mood === moodOption.value ? 'text-text-inverse' : 'text-text-primary'
+                  <Text className={`text-xl font-bold ${mood === moodOption.value ? 'text-text-inverse' : 'text-text-primary'
                   }`}>
                     {moodOption.label}
                   </Text>

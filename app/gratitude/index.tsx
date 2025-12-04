@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Image, RefreshControl } from 'react-native';
-import { Link, useRouter } from 'expo-router';
 import { useGratitudeEntriesStore } from '@/stores/gratitudeEntriesStore';
+import { Link, useRouter } from 'expo-router';
+import React, { useEffect } from 'react';
+import { Image, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 export default function GratitudeListScreen() {
   const router = useRouter();
@@ -10,7 +10,7 @@ export default function GratitudeListScreen() {
 
   useEffect(() => {
     fetchAll();
-  }, []);
+  });
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -30,7 +30,7 @@ export default function GratitudeListScreen() {
         </Text>
       </View>
 
-      <ScrollView 
+      <ScrollView
         className="flex-1"
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -67,13 +67,13 @@ export default function GratitudeListScreen() {
                 className="bg-surface-elevated p-5 border-4 border-border shadow-brutal"
               >
                 {entry.imageUrl ? (
-                  <Image 
-                    source={{ uri: entry.imageUrl }} 
+                  <Image
+                    source={{ uri: entry.imageUrl }}
                     className="w-full h-48 rounded-lg mb-3 border-3 border-border"
                     resizeMode="cover"
                   />
                 ) : null}
-                
+
                 <View className="flex-row items-center justify-between mb-2">
                   <Text className="text-lg font-bold text-text-primary flex-1">
                     {entry.title}
@@ -82,7 +82,7 @@ export default function GratitudeListScreen() {
                     {new Date(entry.entryDate).toLocaleDateString()}
                   </Text>
                 </View>
-                
+
                 <Text className="text-text-secondary" numberOfLines={3}>
                   {entry.content}
                 </Text>
